@@ -1,8 +1,15 @@
 import re
 import mysql.connector
 import sys
+import os
+from dotenv import load_dotenv
 
-from db_config import DB_HOST, DB_USER, DB_PASSWORD, DB_NAME
+load_dotenv()
+
+DB_HOST = os.getenv("DB_HOST")
+DB_USER = os.getenv("DB_USER")
+DB_PASSWORD = os.getenv("DB_PASSWORD")
+DB_NAME = os.getenv("DB_NAME")
 
 connection = mysql.connector.connect(
     host=DB_HOST,
