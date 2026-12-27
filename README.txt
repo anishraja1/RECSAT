@@ -18,7 +18,7 @@ The system integrates a MySQL database containing Type II restriction enzymes th
 
 - Python 3.x  
 - MySQL Server  
-- Python package: `mysql-connector-python`  
+- Python packages: `mysql-connector-python`, `python-dotenv` 
 - Modern web browser (JavaScript enabled) 
 - Recommended system resources of 1 GB RAM and 1.8 Ghz CPU per user.
 - Recommended network speed of at least 2 Mbps
@@ -34,9 +34,14 @@ The system integrates a MySQL database containing Type II restriction enzymes th
 
 ## Usage (Local Machine)
 
-1. Import the provided enzyme.sql database dump into MySQL
-2. Open db_config.py inside the cgi-bin/ directory and modify the MySQL login credentials to match your local MySQL configuration
-3. Configure your MySQL username, password, host, and database name inside db_config.py.
+1. Import the provided `enzyme.sql` database dump into MySQL
+2. Install the required Python packages: 
+	python3 -m pip install mysql-connector-python python-dotenv
+3. Create a `.env` file inside the `cgi-bin/` directory and configure your MySQL credentials:
+	DB_HOST=localhost
+	DB_USER=your_username
+	DB_PASSWORD=your_password
+	DB_NAME=your_database
 4. From the project directory, start a local server:
 	python3 -m http.server --cgi 8000
 5. Open the application in your browser:
@@ -48,15 +53,15 @@ The system integrates a MySQL database containing Type II restriction enzymes th
 
 ## Project Structure
 
-- count.cgi – Computes and displays the total number of restriction enzymes used by the application.  
-- itype2.txt – Contains Type II restriction enzyme information such as enzyme name and recognition sequence with cleavage site.  
-- parse.py – Parses `itype2.txt`, filters irregular cleavage notation, and generates a MySQL database.  
-- index.html – Provides the main web interface and page structure.  
-- app.js – Handles user interaction, fetches backend results, and renders interactive visualizations.  
-- analysis.cgi – Processes user input, queries the database, and returns structured JSON results.  
-- db_config.py - Stores MySQL database connection credentials used by the CGI backend script.
-- style.css – Defines the visual styling and layout of the web interface.
-- enzyme.sql - MySQL database dump containing the enzyme table schema
+- `count.cgi` – Computes and displays the total number of restriction enzymes used by the application.  
+- `itype2.txt` – Contains Type II restriction enzyme information such as enzyme name and recognition sequence with cleavage site.  
+- `parse.py` – Parses `itype2.txt`, filters irregular cleavage notation, and generates a MySQL database.  
+- `index.html` – Provides the main web interface and page structure.  
+- `app.js` – Handles user interaction, fetches backend results, and renders interactive visualizations.  
+- `analysis.cgi` – Processes user input, queries the database, and returns structured JSON results.  
+- `db_config.py` - Stores MySQL database connection credentials used by the CGI backend script.
+- `style.css` – Defines the visual styling and layout of the web interface.
+- `enzyme.sql` - MySQL database dump containing the enzyme table schema
 
 ## Notes
 
